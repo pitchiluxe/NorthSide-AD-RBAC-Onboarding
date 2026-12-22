@@ -1,0 +1,4 @@
+OU=Finance, Group=Finance-Users
+OU=IT, Group=IT-Users
+OU=HR, Group=HR-Users
+OU=Operations, Group=Operations-Users

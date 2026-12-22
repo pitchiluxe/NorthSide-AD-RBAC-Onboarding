@@ -1,0 +1,17 @@
+Name           Username      UPN                        Department Title                      Groups                    
+----           --------      ---                        ---------- -----                      ------                    
+Daniel Mensah  dmensah       dmensah@northside.local    Finance    Finance Manager            Finance-Users             
+Grace Liu      gliu          gliu@northside.local       Finance    Financial Analyst          Finance-Users             
+Omar Haddad    ohaddad       ohaddad@northside.local    Finance    Payroll Analyst            Finance-Users             
+Ruth Adebayo   radebayo      radebayo@northside.local   Finance    Accounts Payable Clerk     Finance-Users             
+Samuel Ortiz   sortiz        sortiz@northside.local     HR         HR Director                HR-Users                  
+Hannah Becker  hbecker       hbecker@northside.local    HR         Talent Acquisition Partner HR-Users                  
+Nadia Petrova  npetrova      npetrova@northside.local   HR         Benefits Specialist        HR-Users                  
+Kwame Asante   kasante       kasante@northside.local    IT         Systems Administrator      IT-Users                  
+Leila Farouk   lfarouk       lfarouk@northside.local    IT         Security Analyst           IT-Users                  
+Ethan Moore    emoore        emoore@northside.local     IT         Service Desk Technician    IT-Users                  
+Ines Duarte    iduarte       iduarte@northside.local    IT         Network Engineer           IT-Users                  
+Victor Nwosu   vnwosu        vnwosu@northside.local     Operations Operations Director        Operations-Users          
+Dana Whitaker  dwhitaken     dwhitaken@northside.local  Operations Payroll Coordinator        Operations-Users          
+Yusuf Karim    ykarim        ykarim@northside.local     Operations Logistics Coordinator      Operations-Users          
+Nora Lindqvist nlindqvist    nlindqvist@northside.local Operations Facilities Coordinator     Operations-Users

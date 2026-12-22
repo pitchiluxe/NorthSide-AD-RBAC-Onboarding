@@ -1,0 +1,7 @@
+The MSP left behing a manual process where nothing was recorded.
+
+Yes, I connect it to HIPAA risk 
+
+The least privilege principle. Only provide access to the authorized employee
+
+northside.local is the name of the domain I am building

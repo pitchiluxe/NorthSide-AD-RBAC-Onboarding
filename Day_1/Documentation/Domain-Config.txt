@@ -1,0 +1,4 @@
+Domain Name: northside.local
+Hostname: DC01
+static IP: 10.20.0.10
+NetBIOS name: NORTHSIDE

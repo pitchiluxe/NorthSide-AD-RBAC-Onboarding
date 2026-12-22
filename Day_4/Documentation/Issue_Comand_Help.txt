@@ -1,0 +1,8 @@
+Get-ADUser dwhitaker -Properties Department, Title, MemberOf | Select-Object Name, Department, Title, DistinguishedName, @{n='Groups';e={($_.MemberOf | ForEach-Object { ($_ -split ',')[0] -replace 'CN=' }) -join ', '}} | Format-List
+
+
+Name              : Dana Whitaker
+Department        : Operations
+Title             : Payroll Coordinator
+DistinguishedName : CN=Dana Whitaker,OU=Operations,DC=northside,DC=local
+Groups            : Operations-Users

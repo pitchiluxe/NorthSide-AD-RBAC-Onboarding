@@ -1,0 +1,97 @@
+================================================================================
+ACTIVE DIRECTORY INCIDENT RESOLUTION REPORT
+================================================================================
+
+Ticket Number:    NS-0047
+Affected User:    Dana Whitaker (Payroll Coordinator)
+User Principal:   dwhitaker@northside.local (formerly dwhitaken@northside.local)
+Domain:           northside.local
+Date Resolved:    December 22, 2026
+Resolved By:      Erick Omari
+
+--------------------------------------------------------------------------------
+1. REPORTED ISSUE
+--------------------------------------------------------------------------------
+Dana Whitaker, a Payroll Coordinator in the HR department, received "Access
+Denied" errors when attempting to open shared HR and Payroll network
+resources required for her job duties. Additionally, her desktop environment was
+missing standard HR network drive mappings and policies.
+
+--------------------------------------------------------------------------------
+2. ROOT CAUSE ANALYSIS
+--------------------------------------------------------------------------------
+An Active Directory audit of Dana Whitaker's account in northside.local
+identified two primary provisioning errors (along with a minor directory
+attribute mismatch and username typo) that directly caused the symptoms:
+
+  Finding 1 — Incorrect Organizational Unit (OU) Placement:
+    Her user object was created inside OU=Operations,DC=northside,DC=local
+    instead of OU=HR,DC=northside,DC=local. In Active Directory, OU
+    placement determines which Group Policy Objects (GPOs) apply to a user
+    session. Being placed in the Operations OU caused her account to receive
+    Operations-specific desktop configurations and mapped drives rather than
+    those assigned to HR.
+
+  Finding 2 — Incorrect Security Group Membership:
+    Her account was added to the Operations-Users security group instead of
+    HR-Users. Security group membership governs Access Control Lists
+    (ACLs) on shared folders, servers, and applications. Without membership in
+    HR-Users, she lacked authorization to access HR and Payroll
+    resources, producing the "Access Denied" errors.
+
+  Additional Provisioning Discrepancies Noted:
+    - Her Department attribute was recorded as "Operations" instead of
+      "HR", which skews directory reporting and can misroute automated
+      attribute-based provisioning rules.
+    - Her SamAccountName and UserPrincipalName were created with a spelling
+      typo ("dwhitaken" instead of "dwhitaker").
+
+--------------------------------------------------------------------------------
+3. FIX APPLIED AND RATIONALE
+--------------------------------------------------------------------------------
+The following remediation steps were executed in Active Directory using
+PowerShell to align Dana Whitaker's account with her HR role:
+
+  1. Standardized Username and Updated Department Attribute:
+     Command: Set-ADUser -Identity "dwhitaken" -SamAccountName "dwhitaker"
+              -UserPrincipalName "dwhitaker@northside.local"
+              -Department "HR"
+     Why: Corrects the spelling typo in her logon name to match company naming
+          standards and ensures her directory metadata accurately reflects
+          the HR department.
+
+  2. Reassigned Security Group Membership:
+     Command: Add-ADGroupMember -Identity "HR-Users" -Members "dwhitaker"
+              Remove-ADGroupMember -Identity "Operations-Users"
+              -Members "dwhitaker" -Confirm:$false
+     Why: Grants her the required NTFS and share permissions for HR and
+          Payroll resources while revoking unneeded Operations access in
+          accordance with the principle of least privilege.
+
+  3. Moved User Object to the HR OU:
+     Command: Get-ADUser -Identity "dwhitaker" |
+              Move-ADObject -TargetPath "OU=HR,DC=northside,DC=local"
+     Why: Ensures her account receives HR Group Policy Objects (GPOs),
+          including proper network drive mappings and desktop settings, upon
+          her next sign-in or Group Policy refresh.
+
+--------------------------------------------------------------------------------
+4. VERIFICATION PERFORMED
+--------------------------------------------------------------------------------
+Post-remediation checks were performed via PowerShell to confirm all changes
+took effect cleanly:
+
+  - Queried Get-ADUser for "dwhitaker" and confirmed:
+      * Name:              Dana Whitaker
+      * SamAccountName:    dwhitaker
+      * UserPrincipalName: dwhitaker@northside.local
+      * Department:        HR
+      * DistinguishedName: CN=Dana Whitaker,OU=HR,DC=northside,DC=local
+      * MemberOf:          Includes CN=HR-Users (Operations-Users removed)
+  - Audited group member counts across department groups and confirmed
+    HR-Users increased from 4 to 5 members and Operations-Users decreased
+    from 4 to 3 members.
+
+================================================================================
+END OF REPORT
+================================================================================

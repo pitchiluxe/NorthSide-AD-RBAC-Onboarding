@@ -1,0 +1,27 @@
+ "Dana is in the _OPERATIONS_ OU but should be in _HR_." 
+ "She is a member of _Operations-Users__ but should be a member of _HR-Users__." 
+ "Her Department attribute says _Operations__." 
+ 
+ Then explain how each finding produces each symptom. 
+ After investigating, came to find out that Dana was setup to the wrong OU as well as group which created this "Access Denied" alert
+ 
+ OU placement drives which policies and drive mappings she receives. 
+ The OU was mapping to the Operations group instead of the HR
+ 
+ Group membership drives which resources she can open.
+ She was not able to access the HR ressources per her job description.
+ 
+ 
+ 
+Investigation Summary
+=====================
+After investigating the "Access Denied" issue for Dana Whitaker (Payroll Coordinator), I found that her account was provisioned under the wrong department configuration across three areas in Active Directory:
+• Organizational Unit (OU): Her account is located in OU=Operations instead of OU=HR.
+• Security Group Membership: She is a member of Operations-Users instead of HR-Users.
+• User Attributes: Her Department attribute is set to Operations instead of HR (and her username was provisioned with a typo as dwhitaken rather than dwhitaker).
+
+How Each Finding Caused the Symptoms
+====================================
+• Incorrect OU Placement (OU=Operations): OU placement determines which Group Policy Objects (GPOs) apply to a user. Because Dana was placed in the Operations OU, she received Operations-specific policies and mapped network drives instead of the HR environment settings.
+• Incorrect Group Membership (Operations-Users): Security group membership controls permissions (ACLs) on shared folders, servers, and applications. Because she lacked membership in HR-Users, she received "Access Denied" errors when attempting to open HR and Payroll resources required for her role.
+• Incorrect Department Attribute (Operations): Having the wrong Department value causes inaccurate directory reporting and can trigger misrouted access if dynamic groups or automated provisioning workflows rely on user attributes.

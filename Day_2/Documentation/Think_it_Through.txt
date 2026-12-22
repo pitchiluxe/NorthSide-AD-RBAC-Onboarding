@@ -1,0 +1,15 @@
+ What does an OU decide that a group does not? 
+ 
+ ==> OU decides where objects live in AD and group Policy Objects (GPOs) apply to them.
+ 
+ What changes the moment someone joins Finance-Users? 
+ 
+ ==> The moment someone is added to Finance-Users (an Active Directory Security Group), their Active Directory object gets listed as a member of that group, which makes them eligible for any permissions, application roles, or GPO security filters tied to Finance-Users
+ 
+ To give Finance a shared drive, what would you grant access to? 
+ 
+ ==> I would grant access to a resource-specific Domain Local Security Group
+ 
+ Why does group-based access scale better than granting individuals?
+ 
+ ==> Because the GBAC apply the least privilege access to a group level but not to the individual level
